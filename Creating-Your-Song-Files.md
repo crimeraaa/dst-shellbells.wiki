@@ -20,6 +20,7 @@ data.notes =
 {
 
 }
+return data
 ```
 
 We created the empty table `data` and assigned several keys to it. `data.title` should be assigned to a string value which represents, well, the title of your song. This is actually meant to be a *variable* which you can call later on in the ingame console. So for your ease I'd recommend the following:
@@ -412,5 +413,4 @@ for i,path in pairs(songlist) do
     end
 end
 ```
->
 
