@@ -4,9 +4,9 @@ Here is the most basic way I could think of to create your own song files.
 > 
 > 2. Create a `scripts` folder under it. 
 > 
-> 3. Create your song file under the `scripts` folder. Let's say your song file is called `mysong.lua`
+> 3. Create your a LUA file under the `scripts` folder. Let's say your song file is called `mysong.lua`
 > 
-> 4. Format your notes table for your song in a similar to `notetable_dsmaintheme.lua`
+> 4. Format your notes table for your song in a similar manner to `notetable_dsmaintheme.lua`
 > 
 > 5. This will involve manually remembering/referencing which pitch numbers represent which pitch values, and a bit of math to determine the distance from the starting point. 
 > 
