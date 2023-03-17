@@ -1,3 +1,5 @@
+# Creating a simple song file
+
 Here is the most basic way I could think of to create your own song files.
 
 > 1. Create a simple mod, preferably client-only, with a barebones `modinfo.lua`. 
@@ -17,9 +19,10 @@ Another option is to *directly create your song table within the game's console*
 > Not only that, but the system of numbers representing pitches and t values as absolute distances made it very difficult to keep track of everything. 
 >
 > I cannot stress enough how annoying it is to constantly translate which numbers are which pitches. And although the t values aren't too bad, it requires a bit of mental work to keep track of the absolute distance as well as its place relative to the other notes. 
->
-> Here is an example tune, let's say it's under a mod's `scripts` folder and the file is named `tune.lua`.
->
+
+# Example 
+Here is an example tune, let's say it's under a mod's `scripts` folder and the file is named `tune.lua`.
+
 ```LUA
 local notes =
 {
