@@ -1,23 +1,29 @@
-# Introduction
+# Introduction: the `c_shellsfromtable` command
 
 Let's start from the very top. What is this mod even going to be used in? How does the shell bell song file even originally work? 
 
 Before we get into the meat and bones of my mod, let's first dig through the console command that sparked this idea in the first place. 
 
-There's a console command (defined under, well, the base game's `scripts/consolecommands.lua`) which lets you spawn in shell bell songs. The command goes as follows: 
+Defined in the base game's `scripts/consolecommands.lua`, calling it lets you spawn in shell bell songs. It goes as follows:
 
 ```LUA
 c_shellsfromtable(song, startpos, placementfn, spacing_multiplier)
 ```
 
+## The `song` parameter
+
+> This page mainly focuses on the `song` parameter, as the other parameters are simply there to adjust how `song` is spawned in. I'll discuss the `startpos`, `placementfn` and `spacing_mult` near the very last pages as they're most releant only when you're trying to spawn your song in.
+
 Parameter `song` should be a LUA table, with many subtables inside. By default, if you don't input anything for this parameter, it will default to `notetable_dsmaintheme`. That's because of this line for the definition of `c_shellsfromtable`:
+
+### How it works
 
 ```LUA
 
 song = song or require("notetable_dsmaintheme")
 
 ```
-    
+
 This works thanks to how the `or` evaluation works. Basically, it checks 2 arguments. If the 1st one is `true` (that is, there *is* an input at all that is *not* `nil`) then it will return that one. In this case if you input literally any existing global variable, string, number or whatever under the `song` parameter, then the the 2nd variable `song` (the one being declared *inside of the command, which is technically different from the one you input*) will be set to that value.
 
 > However, if the 1st argument is `nil` (either by inputting nothing or flat out typing `nil`), then the evalution will move on to the next argument. 
@@ -36,14 +42,16 @@ if song == nil or type(song) ~= "table" then
 end
 ```
 
-Basically if variable `song` is set to something, if `song` is set to a nonexistent global variable OR it's a valid global variable that isn't a table, then the command will print the error and stop there. This is important because it establishes two things: 
+Basically if variable `song` is set to something, if `song` is set to a nonexistent global/local variable OR it's a valid global/local variable that isn't a table, then the command will print the error and stop there. This is important because it establishes two things: 
 
 1. Our song file MUST be a LUA table. 
 2. Our song file must be accessible within the global environment. 
  
 DST Mods by default have their own separate environment, so mod global variables in a DST mod can't actually be accessed with the ingame console. This can be averted by explicitly declaring a variable to be GLOBAL within your mod, or setting the mod's environment to GLOBAL.
 
-To explain how my mod works and why I made it, let's see what `notetable_dsmaintheme.lua` is all about! This is, in my opinion, very important to understand as it's how shell bell songs are created at all. I'll discuss the other parameters much much later.
+To explain how my mod works and why I made it, let's see what `notetable_dsmaintheme.lua` is all about! This is, in my opinion, very important to understand as it's how shell bell songs are created at all. Again, I'll discuss the other parameters much much later as I think this is most important right now.
+
+### `notetable_dsmaintheme.lua`
 
 ```LUA
 local notes =   -- create a table called notes.
