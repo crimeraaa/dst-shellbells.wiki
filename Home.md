@@ -2,7 +2,7 @@
 
 This mod is intended to be used as a way for you to make your own LUA files that contain the song information you want to be turned into a long line of shell bells. You can then call your song files using `c_shellsfromtable(mysongs.songvariable, startpos, placementfn, spacing_multiplier)`.
 
-I made this mod because the sample song file Klei provides us, while functional, is a pain to write! What I mean is the constant assigning of numbers to pitches and keeping track of the absolute distance from the starting point, for each and every note. This mod is meant to streamline a lot of those bits so you can focus on getting the correct pitches, rhythms, chords, voics and whatnot.
+I made this mod because the sample song file Klei provides us, while functional, is a pain to write! What I mean is the constant assigning of numbers to pitches and keeping track of the absolute distance from the starting point, for each and every note. This mod is meant to streamline a lot of those bits so you can focus on getting the correct pitches, rhythms, chords, voices and whatnot.
 
 # I'd recommend the following before starting:
 
