@@ -6,7 +6,7 @@ But really I wanted to explain how the original note table was created so we can
 
 Let's start by creating a song file. I've already included a `template.lua` file under the `scripts/songs/My Songs/` folder. You can create a copy of that file. I'd recommend keep the original template around for future use and reference. For your copy, feel free to rename and edit it to whatever you like.
 
-# The Necessary Lines
+# Boilerplate Code
 
 Let's say I'm creating a file under the `scripts/songs/My Songs/` folder called `thelick.lua`.
 
