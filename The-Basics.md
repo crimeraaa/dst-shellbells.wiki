@@ -1,4 +1,4 @@
-# The Basics
+# Introduction
 
 Let's start from the very top. What is this mod even going to be used in? How does the shell bell song file even originally work? 
 
@@ -97,7 +97,7 @@ I added comments to try to explain what's going on, but let me explain it again 
 
 
 
-## Number to Pitch Values
+# Number to Pitch Values
 
 > Baritone    =   37-48, or C3-B3
 >
@@ -109,7 +109,7 @@ The first value each note table has is always a number value, which represents a
 
 
 
-## The "t" values
+# The "t" values
 
 The second value each note table has a `t = (number)` value. This actually represents distance away from the starting point, which is by default your cursor's position. It's a way to loosely map "time" for lack of better word. There is no standardization here and this file is actually quite confusing to me because I can't see a pattern in the values immediately. But I can tell you this tune is in 3/4 time, in the key of G Minor. 
 
