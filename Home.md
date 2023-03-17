@@ -1,4 +1,4 @@
-# DST Shell Bells Wiki
+# Welcome to the dst-shellbells wiki!
 
 ## How the hell does this all even work?
 
