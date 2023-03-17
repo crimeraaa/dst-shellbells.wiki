@@ -26,3 +26,12 @@
 * [Chords/Simulatneous Voices](https://github.com/crimeraaa/dst-shellbells/wiki/Creating-Your-Song-Files#chords-andor-simultaneous-voices)
 ### [b. Declaring your song file](https://github.com/crimeraaa/dst-shellbells/wiki/Creating-Your-Song-Files#declaring-your-song-file)
 * [Declaring custom folders](https://github.com/crimeraaa/dst-shellbells/wiki/Creating-Your-Song-Files#declaring-custom-folders)
+
+## [V. The Other Parameters](https://github.com/crimeraaa/dst-shellbells/wiki/The-Other-Parameters)
+* [Introduction](https://github.com/crimeraaa/dst-shellbells/wiki/The-Other-Parameters#introduction)
+### [a. The `startpos` parameter](https://github.com/crimeraaa/dst-shellbells/wiki/The-Other-Parameters#startpos)
+* [The `PlayerPos` and `Coords` functions](https://github.com/crimeraaa/dst-shellbells/wiki/The-Other-Parameters#playerposnum-and-coordsxyz)
+### [b. The `placementfn` parameter](https://github.com/crimeraaa/dst-shellbells/wiki/The-Other-Parameters#placementfn)
+* [The Directional Functions](https://github.com/crimeraaa/dst-shellbells/wiki/The-Other-Parameters#the-directional-functions)
+### [c. The `spacing_mult` parameter](https://github.com/crimeraaa/dst-shellbells/wiki/The-Other-Parameters#spacing_mult)
+### [d. `ShellsRemove()` and `ShellsCount()`](https://github.com/crimeraaa/dst-shellbells/wiki/The-Other-Parameters#removing-and-counting-shell-bells)
