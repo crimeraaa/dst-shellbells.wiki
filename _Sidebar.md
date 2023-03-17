@@ -16,7 +16,7 @@
 * [Creating a Simple Song File](https://github.com/crimeraaa/dst-shellbells/wiki/General-Workflow#creating-a-simple-song-file)
 * [Example](https://github.com/crimeraaa/dst-shellbells/wiki/General-Workflow#example)
 
-## [IV. Creating Song Files using this Mod](https://github.com/crimeraaa/dst-shellbells/wiki/Creating-Your-Song-Files)
+## [IV. Using this Mod](https://github.com/crimeraaa/dst-shellbells/wiki/Creating-Your-Song-Files)
 * [Introduction](https://github.com/crimeraaa/dst-shellbells/wiki/Creating-Your-Song-Files#introduction)
 * [Boilerplate Code](https://github.com/crimeraaa/dst-shellbells/wiki/Creating-Your-Song-Files#boilerplate-code)
 ### [a. Working with the new Note Tables](https://github.com/crimeraaa/dst-shellbells/wiki/Creating-Your-Song-Files#working-with-the-new-note-tables)
