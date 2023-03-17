@@ -12,7 +12,7 @@ c_shellsfromtable(song, startpos, placementfn, spacing_multiplier)
 
 ## The `song` parameter
 
-> This page mainly focuses on the `song` parameter, as the other parameters are simply there to adjust how `song` is spawned in. I'll discuss the `startpos`, `placementfn` and `spacing_mult` near the very last pages as they're most releant only when you're trying to spawn your song in.
+> This page mainly focuses on the `song` parameter, as the other parameters are simply there to adjust how `song` is spawned in. I'll discuss the `startpos`, `placementfn` and `spacing_mult` near the very last pages as they're most relevant only when you're trying to spawn your song in.
 
 Parameter `song` should be a LUA table, with many subtables inside. By default, if you don't input anything for this parameter, it will default to `notetable_dsmaintheme`. That's because of this line for the definition of `c_shellsfromtable`:
 
