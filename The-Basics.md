@@ -6,7 +6,7 @@ Before we get into the meat and bones of my mod, let's first dig through the con
 
 Defined in the base game's `scripts/consolecommands.lua`, calling it lets you spawn in shell bell songs. It goes as follows:
 
-```LUA
+```Lua
 c_shellsfromtable(song, startpos, placementfn, spacing_multiplier)
 ```
 
@@ -18,7 +18,7 @@ Parameter `song` should be a LUA table, with many subtables inside. By default, 
 
 ### How it works
 
-```LUA
+```Lua
 
 song = song or require("notetable_dsmaintheme")
 
@@ -35,7 +35,7 @@ This works thanks to how the `or` evaluation works. Basically, it checks 2 argum
 
 The next block of code is important. 
 
-```LUA
+```Lua
 if song == nil or type(song) ~= "table" then
 	print("Error: Invalid 'notes' table")
 	return false, "INVALID_NOTES_TABLE"
@@ -44,7 +44,7 @@ end
 
 Basically if variable `song` is set to something, if `song` is set to a nonexistent global/local variable OR it's a valid global/local variable that isn't a table, then the command will print the error and stop there. This is important because it establishes two things: 
 
-1. Our song file MUST be a LUA table. 
+1. Our song file MUST be a Lua table. 
 2. Our song file must be accessible within the global environment. 
  
 DST Mods by default have their own separate environment, so mod global variables in a DST mod can't actually be accessed with the ingame console. This can be averted by explicitly declaring a variable to be GLOBAL within your mod, or setting the mod's environment to GLOBAL.
@@ -53,7 +53,7 @@ To explain how my mod works and why I made it, let's see what `notetable_dsmaint
 
 ### `notetable_dsmaintheme.lua`
 
-```LUA
+```Lua
 local notes =   -- create a table called notes.
 {
 	{ 44, t=0.048 },    -- subtable. the first value is ALWAYS a number which represents a pitch.
