@@ -6,7 +6,7 @@ Here is the most basic way I could think of to create your own song files.
 > 
 > 2. Create a `scripts` folder under it. 
 > 
-> 3. Create your a LUA file under the `scripts` folder. Let's say your song file is called `mysong.lua`
+> 3. Create your a Lua file under the `scripts` folder. Let's say your song file is called `mysong.lua`
 > 
 > 4. Format your notes table for your song in a similar manner to `notetable_dsmaintheme.lua`
 > 
@@ -23,7 +23,7 @@ Another option is to *directly create your song table within the game's console*
 # Example 
 Here is an example tune, let's say it's under a mod's `scripts` folder and the file is named `tune.lua`.
 
-```LUA
+```Lua
 local notes =
 {
 	-- D3 E3 F3 G3
