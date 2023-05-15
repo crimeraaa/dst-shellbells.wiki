@@ -10,9 +10,9 @@ Let's start by creating a song file. I've already included a `template.lua` file
 
 Let's say I'm creating a file under the `scripts/songs/My Songs/` folder called `thelick.lua`.
 
-We'll start by declaring a local variable `data` and assigning an empty table to it. Then we'll create "keys" to represent different information of our song. Keys are important in LUA, because they're similar to indexes, but you can assign non-numeric values to them like strings! Anyway, these should be the format of your first few lines in your songfile:
+We'll start by declaring a local variable `data` and assigning an empty table to it. Then we'll create "keys" to represent different information of our song. Keys are important in Lua, because they're similar to indexes, but you can assign non-numeric values to them like strings! Anyway, these should be the format of your first few lines in your songfile:
 
-```LUA
+```Lua
 local data = {}
 data.title = "thelick"
 data.transpose = 0
@@ -28,11 +28,11 @@ We created the empty table `data` and assigned several keys to it. `data.title` 
 1. Do not use any special characters like dots `.` and hastags `#`.
 2. Use underscores `_` instead of spaces.
 
-The reason for the above is because later on, your song file is actually inserted into a global table called `mysongs` with the `data.title` value as the key for your song. The dots `.` and hastags `#` aren't wrong on their own, but you'll have to call your song with square brackets and specify the string! You can index that table to reach your song, assuming it compiled properly.
+The reason for the above is because later on, your song file is actually inserted into a global table called `MYSONGS` with the `data.title` value as the key for your song. The dots `.` and hastags `#` aren't wrong on their own, but you'll have to call your song with square brackets and specify the string! You can index that table to reach your song, assuming it compiled properly.
 
-For example, later on I can call this song through `c_shellsfromtable(mysongs.thelick)`. 
+For example, later on I can call this song through `c_shellsfromtable(MYSONGS.thelick)`. 
 
-If your `data.title` is, say `data.title = "#The Lick!"` then you can't call it through `c_shellsfromtable(mysongs.#The Lick!)` because LUA can't index a string with spaces/special characters like that, it'll result in an error if you do. If you do uses spaces and/or special characters, do this: `c_shellsfromtable(mysongs["#The Lick!])`. 
+If your `data.title` is, say `data.title = "#The Lick!"` then you can't call it through `c_shellsfromtable(mysongs.#The Lick!)` because Luacan't index a string with spaces/special characters like that, it'll result in an error if you do. If you do use spaces and/or special characters, do this: `c_shellsfromtable(MYSONGS["#The Lick!"])`. 
 
 Both using the dot `.` and the square brackets `[]` to index the table `mysongs` are valid, but it may be a bit tricky knowing that the dot already assumes the key following it is a string. With the square brackets you have to explicitly put quotation marks `""` to tell the code that you're trying to index a key that's a string.
 
@@ -41,7 +41,7 @@ Both using the dot `.` and the square brackets `[]` to index the table `mysongs`
   
 In general, under your `data.notes` table, you will be creating note tables within this scope to represent your notes with their associated duration. These are the "individual note tables". For example here are possible contents of `scripts/songs/My Songs/thelick.lua`
 
-```LUA
+```Lua
 local data = {}
 data.title = "thelick"
 data.transpose = 0
@@ -79,7 +79,7 @@ String `"C4"` will represent middle C, for example. string `"B3"` will represent
 
 ### In general the useable pitch values for shell bells are: 
       
-```LUA
+```Lua
 "C3", "D3", "E3", "F3", "G3", "A3", "B3", -- this octave is Low C, an octave below Middle C on the piano.
 "C4", "D4", "E4", "F4", "G4", "A4", "B4", -- this octave is Middle C on the piano.
 "C5", "D5", "E5", "F5", "G5", "A5", "B5", -- this octave is High C, an octave above Middle C on the piano.
@@ -87,11 +87,7 @@ String `"C4"` will represent middle C, for example. string `"B3"` will represent
    
 ### Accidentals
 
-You can add 1 accidental for each note! The code will know that string `"Bb3"` and string `"A#3"` both refer to the note number 47. `"E#"`, `"Fb"`, `"B#"` and `"Cb"` are supported pitchnames, but double sharps (e.g. `##`), double flats (e.g. `bb`) and anything above those are not. 
-
-> If there's enough demand I may add those, but as things are, even though I've arranged some strange music.
-> 
-> I very very rarely encounter double accidentals or more. This is just anecdotal of course so you may encounter them way more than I do.
+You can add 1 or 2 accidentals for each note! The code will know that string `"Bb3"` and string `"A#3"` both refer to the note number 47. `"E#"`, `"Fb"`, `"B#"` and `"Cb"` are supported pitchnames. Double sharps (e.g. `##`), double flats (e.g. `bb`) are also supported!
 
 > You can actually go outside this range, provided that your entire song file **does NOT have a total range of 3 octaves or more**. 
 > That's where the `data.transpose` value comes in. 
@@ -108,7 +104,7 @@ The right value in your individual note table is still the `t` value, but you ca
 
 ### Basic Durations
    
-```LUA
+```Lua
 t = "4/4" -- whole note, 
 t = "2/4" -- half, 
 t = "1/4" -- quarter, 
@@ -123,7 +119,7 @@ Of note are:
 
 ### Time Signature Durations
 
-```LUA
+```Lua
 t = "7/4" -- represents a whole bar in 7/4 time.
 t = "5/4" -- represents a whole bar in 5/4 time.
 t = "3/4" -- represents a whole bar in 3/4 time.
@@ -144,7 +140,7 @@ The very first Note Table is always set to distance `0`. Every other Note Table'
 
 For example:
 
-```LUA
+```Lua
 { "C4", t = "1/4" }, 
 { "D4", t = "1/8" }, 
 { "E4", t = "1/8" },
@@ -173,7 +169,7 @@ Add an asterisk `*` after the last character in each duration string to represen
 
 For example:
 
-```LUA
+```Lua
 t = "1/4*" -- is a dotted quarter, 
 t = "1/8*" -- is a dotted eighth.
 ```
@@ -186,14 +182,14 @@ and so on.
 
 What about triplets and other tuplets? To do so, first enclose the number of the tuplet you'd like in brackets `[]` like so:
 
-```LUA
+```Lua
 t = "[3]1/4" is a triplet quarter note. 
 -- this is especially useful in approximating music with a swing eighths feel!
 ```
 
 Swung 8ths would look like this:
 
-```LUA
+```Lua
 t = "[3]1/4" -- this is the downbeat which will last for 2/3 of the triplet.
 t = "[3]1/8" -- this is the upbeat which will last for 1/3 of the triplet.
 ```
@@ -210,7 +206,7 @@ The Basic Rhythms, even with all the Tuplets and Dotteds, still don't cover a lo
 
 ### Rests
 
-```LUA
+```Lua
 data.notes =
 {
     { 0,    t = "1/8" }, 
@@ -231,7 +227,7 @@ What did we just do?
 
 It's a similar idea to Rests, but instead of putting the dummy note table BEFORE the note you want it to apply to, simply put the dummy note table AFTER!
 
-```LUA
+```Lua
 data.notes =
 {
     { "C4", t = "1/4" }, 
@@ -263,7 +259,7 @@ What's going on here?
  
 Of course in *this* case you could just use a `"1/4*"` duration. But this helps you achieve super specific durations! Like...
 
-```LUA
+```Lua
 data.notes =
 {
     { "C4", t = "1/4" }, 
@@ -276,11 +272,11 @@ We effectively turned pitch `"C4"` into a "1/4" + "1/16" duration, meaning the n
 
 ## Chords and/or Simultaneous Voices
 
-More often than not you'll encounter music where multiple notes play at the same time. How do we achive this? To put it simply, for all the note tables EXCEPT THE LAST in the chord, set their t value to 0.Then for the last note, set its t value to whatever your need it.
+More often than not you'll encounter music where multiple notes play at the same time. How do we achive this? To put it simply, for all the note tables EXCEPT THE LAST in the chord, set their t value to 0. Then for the last note, set its t value to whatever your need it.
 
 For example:
 
-```LUA
+```Lua
 data.notes =
 {
     { "E3", t = "1/8" },
@@ -298,12 +294,10 @@ The E major chord consisting of `"G#4"`, `"B4"` and `"E5"` all play at the same 
 
 So you finally finished making your song files! Now what? There's one last step we need to take. Go to `scripts/songlist.lua` and open it. The first blocks of code will look like this (comments are not included in this sample, but there are in the original file):
 
-```LUA
-local songlist = {} 
+```Lua
 local directory = {}
-local dir = directory 
 
-dir["My Songs"] = 
+directory["My Songs"] = 
 {
     "template",
     "jazzlick",
@@ -312,12 +306,10 @@ dir["My Songs"] =
 
 Assuming your song is located under the folder `scripts/songs/My Songs/`, simply declare your **filename** as a string. I have to stress again, you should use the **filename, not the `data.title` value inside of your file.** This is because if your `data.title` value is a different name than your filename, then you'll have to be careful which one to declare. In my example file `thelick.lua`, the `data.title` value is also set to `thelick` so no need to worry there. I can declare my file this way:
 
-```LUA
-local songlist = {} 
-local directory = {}
-local dir = directory 
+```Lua
+local directory = {} 
 
-dir["My Songs"] = 
+directory["My Songs"] = 
 {
     "template",
     "jazzlick",
@@ -327,20 +319,18 @@ dir["My Songs"] =
 
 No need for the `.lua` extension, as the game will later on think you're trying to call something like `thelick.lua.lua`. Although I added a little check in this same file to remove instances of `.lua` should any be found, so if you include it you'll still be fine!
 
-After all this, assuming everything went well with no errors, you should be able to call your song ingame! If this file `scripts/songs/My Songs/thelick.lua` did exist, then I could call it with `c_shellsfromtable(mysongs.thelick)`!
+After all this, assuming everything went well with no errors, you should be able to call your song ingame! If this file `scripts/songs/My Songs/thelick.lua` did exist, then I could call it with `c_shellsfromtable(MYSONGS.thelick)`!
 
 ### Declaring custom folders
 
 What if you don't want to use the `My Songs` folder? What if you have a subfolder within `My Songs` or a subfolder within your new folder? It's not too hard! Just follow these instructions.
 
-You'll have to declare a new string key under the `dir` table. Depending on where it's located, the name will differ. Let's say you created a folder called `Epic Tunes` under `scripts/songs`. You should have sometihng like this:
+You'll have to declare a new string key under the `directory` table. Depending on where it's located, the name will differ. Let's say you created a folder called `Epic Tunes` under `scripts/songs`. You should have sometihng like this:
 
-```LUA
-local songlist = {} 
+```Lua
 local directory = {}
-local dir = directory 
 
-dir["Epic Tunes"] =
+directory["Epic Tunes"] =
 {
 
 }
@@ -350,12 +340,10 @@ Then you can declare whatever songs are inside the `Epic Tunes` folder inside th
 
 What if your song files are located in a subfolder? First, identify the full path starting from the main `songs` folder. Let's say I created a folder `scripts/songs/My Songs/Rock/`. You can declare it like this:
 
-```LUA
-local songlist = {} 
-local directory = {}
-local dir = directory 
+```Lua
+local directory = {} 
 
-dir["My Songs/Rock"] =
+directory["My Songs/Rock"] =
 {
 
 }
@@ -365,7 +353,7 @@ Since I'm on Windows 10, my system actually uses back `\` slashes. Although I do
 
 However, DST's code usually uses forward `/` slashes. Let's go with that just so everybody is on the same page. 
 
-> This likely because LUA uses the back `\` slash as an escape character, 
+> This likely because Lua uses the back `\` slash as an escape character, 
 > so if we wanted to use back slashes in strings for filepaths it would actually look like `My Songs\\Rock`.
 >
 > That's because we have to escape with the 1st back slash, then the character right after that is the actual back slash that will appear in the string.
@@ -373,15 +361,19 @@ However, DST's code usually uses forward `/` slashes. Let's go with that just so
 I should also mention, if you made a typo or got the wrong folder/file name, the game WILL crash upon startup (assuming the mod is enabled then). Make sure you do this carefully!
 
 > Just as an aside, the game actually checks filepaths with both slashes! 
+>
 > It'll check your file path with one kind of slash at first. 
+>
 > For example it will check the filepath using the forward `/` slash. 
+>
 > Then if it doesn't find any matching files with that slash, 
 > it'll look in the same path but substitute the forward `/` slash with the back `\` slash. 
 
 
 
 > For the curious, there's a bit of work done to allow error-proofing. Check it:
-```LUA
+```Lua
+local songlist = {}
 for name, contents in pairs(directory) do
     for _, file in pairs(contents) do
 
@@ -401,14 +393,13 @@ end
 for i,path in pairs(songlist) do
     local address = "songs/"..path 
     local invalid = address.." is missing a valid"
-    --print("Checking "..address..".") 
     local songfile = require(address) 
-    if songfile.title == nil or not (type(songfile.title) == "string") then
+
+    if type(songfile.title) ~= "string") thn
         print(invalid.." data.title value!") -- prevent valid songfiles with invalid values from flat out crashing us.
-    elseif songfile.notes == nil or not (type(songfile.notes) == "table") then
+    elseif type(songfile.notes) == "table" then
         print(invalid.." data.notes table!") -- but keep compiling the rest of the songfiles.
     else
-        --print(songfile.title.." is valid!")
         songlist[i] = songfile  -- overwrite this index so we can return table songlist directly
     end
 end
