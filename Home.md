@@ -6,11 +6,11 @@ I made this mod because the sample song file Klei provides us, while functional,
 
 # I'd recommend the following before starting:
 
-> 1. Having a basic grasp of syntax of the programming language LUA. 
+> 1. Having a basic grasp of syntax of the programming language Lua. 
 > 
 > 2. A Code Editor of some kind.
 > 
-> - I personally use Visual Studio Code. Other DST modders use Notepad++ or Sublime, those seem to be popular choices. As long as your code editor supports syntax highlighting for LUA, it should be fine!
+> - I personally use Visual Studio Code. Other DST modders use Notepad++ or Sublime, those seem to be popular choices. As long as your code editor supports syntax highlighting for Lua, it should be fine!
 > 
 > 3. A basic understanding of some basic Western Music Theory concepts. 
 > 
@@ -19,9 +19,11 @@ I made this mod because the sample song file Klei provides us, while functional,
 > - Rhythmic syllable counting
 > 
 > - Scientific pitch notation
+>
 > - Time signatures
 > 
 > 4. (Optional) A soul.
+>
 > 5. Patience!
  
 # The musical systems I'll be using
