@@ -8,6 +8,8 @@
 
 * [Musical Terminologies](https://github.com/crimeraaa/dst-shellbells/wiki#the-musical-systems-ill-be-using)
 
+* [Quick Reference](https://github.com/crimeraaa/dst-shellbells/wiki#quick-reference)
+
 
 
 ## [II. The Basics](https://github.com/crimeraaa/dst-shellbells/wiki/The-Basics)
