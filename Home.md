@@ -132,6 +132,6 @@ PLACEMENT_FN = {
 }
 ```
 
-This table contains functions that set the direction in which your song is spawned. The default is North West (`NW` or `NORTHWEST` keys)
+This table contains functions that set the direction in which your song is spawned. The default is North West (`PLACEMENT_FN.NW` or `PLACEMENT_FN.NORTHWEST`)
 
 Unlike the `STARTPOS` functions, you should not invoke or call them directly. Rather, pass the function as a variable.
