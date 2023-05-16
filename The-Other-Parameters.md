@@ -137,7 +137,6 @@ I created a global table called `PLACEMENT_FN`. It contains a whole bunch of fun
 ## The global PLACEMENT_FN table
 
 ```Lua
--- Placement Fns
 local function MakeDirFn(x_mult, z_mult)
     local ret_fn = function(pos, mult)
         return Vector3(
@@ -150,18 +149,12 @@ local function MakeDirFn(x_mult, z_mult)
 end
 
 local mult = 1
-local directional_fns = {
-    N = MakeDirFn(-mult, mult),
-    NE = MakeDirFn(nil, -mult),
-    E = MakeDirFn(-mult, -mult),
-    SE = MakeDirFn(mult, nil),
-    S = MakeDirFn(mult, -mult),
-    SW = MakeDirFn(nil, mult),
-    W = MakeDirFn(mult, mult),
-    NW = MakeDirFn(-mult, nil),
+PLACEMENT_FN = {
+    N = MakeDirFn(-mult, mult),     NE = MakeDirFn(nil, -mult),
+    E = MakeDirFn(-mult, -mult),    SE = MakeDirFn(mult, nil),
+    S = MakeDirFn(mult, -mult),     SW = MakeDirFn(nil, mult),
+    W = MakeDirFn(mult, mult),      NW = MakeDirFn(-mult, nil),
 }
-
-directional_fns.__index = directional_fns
 
 local dir_list = {
     NORTH = "N",        NORTHEAST = "NE",
@@ -171,16 +164,13 @@ local dir_list = {
 }
 
 for k, v in pairs(dir_list) do
-    directional_fns[k] = directional_fns[v]
+    PLACEMENT_FN[k] = PLACEMENT_FN[v]
 end
-
-PLACEMENT_FN = {}
-setmetatable(PLACEMENT_FN, directional_fns)
 ```
 
-So all the valid keys of PLACEMENT_FN you can call are N, E, S, W, NE, SE, SW, NW.
+So all the valid keys of `PLACEMENT_FN` you can call are `N`, `E`, `S`, `W`, `NE`, `SE`, `SW`, `NW`.
 
-You can also use NORTH, EAST, SOUTH, WEST, SOUTHEAST, SOUTHWEST and NORTHWEST, as they refer to the exact same function in memory as their counterparts.
+You can also use `NORTH`, `EAST`, `SOUTH`, `WEST`, `SOUTHEAST`, `SOUTHWEST` and `NORTHWEST`, as they refer to the exact same function in memory as their counterparts.
 
 ## How they work
 
