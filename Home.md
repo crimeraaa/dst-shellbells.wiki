@@ -100,36 +100,23 @@ local function MakeDirFn(x_mult, z_mult)
 end
 
 local mult = 1
-local N = MakeDirFn(-mult, mult)
-local NE = MakeDirFn(nil, -mult)
-local E = MakeDirFn(-mult, -mult)
-local SE = MakeDirFn(mult, nil)
-local S = MakeDirFn(mult, -mult)
-local SW = MakeDirFn(nil, mult)
-local W = MakeDirFn(mult, mult)
-local NW = MakeDirFn(-mult, nil)
-
-PLACEMENT_FN = { 
-    N = N, 
-    E = E,  
-    S = S, 
-    W = W,
- 
-    NE = NE, 
-    SE = SE, 
-    SW = SW, 
-    NW = NW,
- 
-    NORTH = N, 
-    EAST = E, 
-    SOUTH = S, 
-    WEST = W,
- 
-    NORTHEAST = NE, 
-    SOUTHEAST = SE, 
-    SOUTHWEST = SW, 
-    NORTHWEST = NW,
+PLACEMENT_FN = {
+    N = MakeDirFn(-mult, mult),     NE = MakeDirFn(nil, -mult),
+    E = MakeDirFn(-mult, -mult),    SE = MakeDirFn(mult, nil),
+    S = MakeDirFn(mult, -mult),     SW = MakeDirFn(nil, mult),
+    W = MakeDirFn(mult, mult),      NW = MakeDirFn(-mult, nil),
 }
+
+local dir_list = {
+    NORTH = "N",        NORTHEAST = "NE",
+    EAST = "E",         SOUTHEAST = "SE",
+    SOUTH = "S",        SOUTHWEST = "SW",
+    WEST = "W",         NORTHWEST = "NW",
+}
+
+for k, v in pairs(dir_list) do
+    PLACEMENT_FN[k] = PLACEMENT_FN[v]
+end
 ```
 
 This table contains functions that set the direction in which your song is spawned. The default is North West (`PLACEMENT_FN.NW` or `PLACEMENT_FN.NORTHWEST`)
