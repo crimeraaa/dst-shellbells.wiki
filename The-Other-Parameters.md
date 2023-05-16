@@ -156,21 +156,22 @@ PLACEMENT_FN = {
     W = MakeDirFn(mult, mult),      NW = MakeDirFn(-mult, nil),
 }
 
-local dir_list = {
-    NORTH = "N",        NORTHEAST = "NE",
-    EAST = "E",         SOUTHEAST = "SE",
-    SOUTH = "S",        SOUTHWEST = "SW",
-    WEST = "W",         NORTHWEST = "NW",
-}
+-- Extra keys in case you'd like
 
-for k, v in pairs(dir_list) do
-    PLACEMENT_FN[k] = PLACEMENT_FN[v]
-end
+PLACEMENT_FN.NORTH = PLACEMENT_FN.N
+PLACEMENT_FN.EAST = PLACEMENT_FN.E
+PLACEMENT_FN.SOUTH = PLACEMENT_FN.S
+PLACEMENT_FN.WEST = PLACEMENT_FN.W
+
+PLACEMENT_FN.NORTHEAST = PLACEMENT_FN.NE
+PLACEMENT_FN.SOUTHEAST = PLACEMENT_FN.SE
+PLACEMENT_FN.SOUTHWEST = PLACEMENT_FN.SW
+PLACEMENT_FN.NORTHWEST = PLACEMENT_FN.NW
 ```
 
-So all the valid keys of `PLACEMENT_FN` you can call are `N`, `E`, `S`, `W`, `NE`, `SE`, `SW`, `NW`.
+So all the valid keys of `PLACEMENT_FN` you can call are `N`, `E`, `S`, `W`, and `NE`, `SE`, `SW`, `NW`.
 
-You can also use `NORTH`, `EAST`, `SOUTH`, `WEST`, `SOUTHEAST`, `SOUTHWEST` and `NORTHWEST`, as they refer to the exact same function in memory as their counterparts.
+You can also use `NORTH`, `EAST`, `SOUTH`, `WEST`, and `NORTHEAST`, `SOUTHEAST`, `SOUTHWEST`,`NORTHWEST`, as they refer to the exact same function in memory as their counterparts.
 
 ## How they work
 
