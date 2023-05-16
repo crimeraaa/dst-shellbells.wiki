@@ -80,7 +80,7 @@ end
 
 This table contains functions that return a table of `x, y, z` coordinates. To use these functions, *invoke* or *call* them directly.
 
-You can call `STARTPOS.PLAYER()` as is, without an input, and it will default to you. Input `num` must refer to a valid player number at the time the command is called.
+You can call `STARTPOS.PLAYER()` as is, without an input, and it will default to you. Input `num` must refer to a valid player number at the time the command is called. If the player number is invalid (that is, `nil`), then it will return your position instead. This is because of the `or` operator.
 
 `STARTPOS.COORDS(x, y, z)` requires those 3 inputs that represent their respective coordinates. In general, you can simply set `y` to 0 or `nil` as DST does not make much use of evelvation.
 
