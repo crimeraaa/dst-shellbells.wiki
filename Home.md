@@ -1,6 +1,6 @@
 # What the hell is this mod? What's the point of it?
 
-This mod is intended to be used as a way for you to make your own LUA files that contain the song information you want to be turned into a long line of shell bells. You can then call your song files using `c_shellsfromtable(mysongs.songvariable, startpos, placementfn, spacing_multiplier)`.
+This mod is intended to be used as a way for you to make your own Lua files that contain the song information you want to be turned into a long line of shell bells. You can then call your song files using `c_shellsfromtable(MYSONGS.songvariable, startpos, placementfn, spacing_multiplier)`.
 
 I made this mod because the sample song file Klei provides us, while functional, is a pain to write! What I mean is the constant assigning of numbers to pitches and keeping track of the absolute distance from the starting point, for each and every note. This mod is meant to streamline a lot of those bits so you can focus on getting the correct pitches, rhythms, chords, voices and whatnot.
 
@@ -39,3 +39,37 @@ Lastly, I'd encourage you to use some sort of counting system. For this mod I pe
 > I personally spell the above as *"1 e & a, 2 e & a, 3 e & a, 4 e & a".* 		
 > 
 > Triplets are *"1 & a, 2 & a, 3 & a, 4 & a"*. So on and so forth.
+
+# Quick reference
+
+The following are tables you can index ingame, provided the mod is enabled.
+
+## `MYSONGS`
+
+```Lua
+MYSONGS - { template, jazzlick, ... }
+```
+
+This table contains all your compiled song files. The keys are value stored in the `data.title` field.
+
+## `STARTPOS`
+
+```Lua
+STARTPOS = { PLAYER = function(num) ... end, COORDS = function(x, y, z) ... end }
+```
+
+This table contains functions that return a table of `x, y, z` coordinates. To use these functions, *invoke* or *call* them directly.
+
+You can call `STARTPOS.PLAYER()` as is, without an input, and it will default to you. Input `num` must refer to a valid player number at the time the command is called.
+
+`STARTPOS.COORDS(x, y, z)` requires those 3 inputs that represent their respective coordinates. In general, you can simply set `y` to 0 or `nil` as DST does not make much use of evelvation.
+
+## `PLACEMENT_FN`
+
+```
+PLACEMENT_FN = { N, E, S, W, NE, SE, SW, NW, NORTH, EAST, SOUTH, WEST, NORTHEAST, SOUTHEAST, SOUTHWEST, NORTHWEST }
+```
+
+This table contains functions that set the direction in which your song is spawned. 
+
+Unlike the `STARTPOS` functions, you should not invoke or call them directly. Rather, pass the function as a variable.
