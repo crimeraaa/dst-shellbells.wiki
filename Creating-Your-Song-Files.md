@@ -16,10 +16,7 @@ We'll start by declaring a local variable `data` and assigning an empty table to
 local data = {}
 data.title = "thelick"
 data.transpose = 0
-data.notes =
-{
-
-}
+data.notes = {...}
 return data
 ```
 
@@ -32,9 +29,9 @@ The reason for the above is because later on, your song file is actually inserte
 
 For example, later on I can call this song through `c_shellsfromtable(MYSONGS.thelick)`. 
 
-If your `data.title` is, say `data.title = "#The Lick!"` then you can't call it through `c_shellsfromtable(mysongs.#The Lick!)` because Luacan't index a string with spaces/special characters like that, it'll result in an error if you do. If you do use spaces and/or special characters, do this: `c_shellsfromtable(MYSONGS["#The Lick!"])`. 
+If your `data.title` is, say `data.title = "#The Lick!"` then you can't call it through `c_shellsfromtable(mysongs.#The Lick!)` because Lua can't index a string with spaces/special characters like that, it'll result in an error if you do. If you do use spaces and/or special characters, do this: `c_shellsfromtable(MYSONGS["#The Lick!"])`. 
 
-Both using the dot `.` and the square brackets `[]` to index the table `mysongs` are valid, but it may be a bit tricky knowing that the dot already assumes the key following it is a string. With the square brackets you have to explicitly put quotation marks `""` to tell the code that you're trying to index a key that's a string.
+Both using the dot `.` and the square brackets `[]` to index the table `MYSONGS` are valid, but it may be a bit tricky knowing that the dot already assumes the key following it is a string. With the square brackets you have to explicitly put quotation marks `""` to tell the code that you're trying to index a key that's a string.
 
 
 # Working with the new Note Tables
@@ -45,8 +42,7 @@ In general, under your `data.notes` table, you will be creating note tables with
 local data = {}
 data.title = "thelick"
 data.transpose = 0
-data.notes =
-{
+data.notes = {
 -- 1ST MEASURE
 	--[[1]] { "D3", t = "1/8" },
 	--[[&]] { "E3", t = "1/8" },
@@ -71,7 +67,7 @@ return data
 
 ## Pitch Values
 
-The left value in each individual note table is the `"PITCH"` value. Instead of using good old numbers 37-72, we can use strings! In general all pitches from C3-B5 are accepted. You can actually use numbers and I'm (fairly) certain it will work fine. But I greatly prefer to strings as they communicate the relevant musical information to me much quicker and I haven't tested it enough, I also personally don't like using it just because of how unreadable it can be.
+The left value in each individual note table is the `"PITCH"` value. Instead of using good old numbers 37-72, we can use strings! In general all pitches from C3-B5 are accepted. You can actually use numbers and I'm (fairly) certain it will work fine. But I greatly prefer to use strings as they communicate the relevant musical information to me much quicker and I haven't tested it enough, I also personally don't like using it just because of how unreadable it can be.
 
 Should you use a string, make sure it contains the note's letter name along wwith its respective octave. This is the Scientific Pitch Notation system! I encourage you to read about it so this makes more sense. 
 
@@ -90,11 +86,14 @@ String `"C4"` will represent middle C, for example. string `"B3"` will represent
 You can add 1 or 2 accidentals for each note! The code will know that string `"Bb3"` and string `"A#3"` both refer to the note number 47. `"E#"`, `"Fb"`, `"B#"` and `"Cb"` are supported pitchnames. Double sharps (e.g. `##`), double flats (e.g. `bb`) are also supported!
 
 > You can actually go outside this range, provided that your entire song file **does NOT have a total range of 3 octaves or more**. 
+>
 > That's where the `data.transpose` value comes in. 
+
+> `data.transpose` can accept a positive or negative number of semitones which well then be added to each pitch string's associated pitch number value, effectively transposing the whole song file. 
 > 
-> It can accept a positive or negative number of semitones which well then be added to each pitch string's associated pitch number value, effectively transposing the whole song file. 
-> 
-> You can just set `0` for `data.transpose`, heck you can even outright omit it! If there's no `data.transpose` found at all, then the code just substitutes the number `0` in its place to indicate no transposition is occuring.
+> You can just set `0` for `data.transpose`, heck you can even outright omit it! 
+>
+> If there's no `data.transpose` found at all, then the code just substitutes the number `0` in its place to indicate no transposition is occuring.
 
 
 
@@ -114,7 +113,7 @@ t = "1/32" -- thirty second,
 t = "1/64" -- sixty fourth,
 ```
 
-No values shorter that a "1/64" are supported, although I assigned some custom values representing various Time Signatures.
+No values shorter thn a "1/64" note are supported, although I assigned some custom values representing various Time Signatures.
 Of note are:
 
 ### Time Signature Durations
@@ -147,17 +146,25 @@ For example:
 ```
 
 > Pitch `"C4"` is at distance `0`. 
+>
 > There is no Note Table before it, so it is set to 0 to be the start of the song's first measure.
+
 > 
 > Pitch `"D4"` is at distance `0.25`.
+>
 > The previous Note Table `"C4"` has duration 1/4 or 0.25, and distance right now is 0.
-> So our new distance = previous duration 0.25 + distance of 0
+>
+> So our new distance = previous duration 0.25 + distance of 0.
+>
 > Our new distance for this note is 0.25, meaning:
 > Pitch `"D4"` is a 1/4th duration away from the start.
-> 
+
 > Pitch `"E4"` is at distance `0.375`.
+>
 > The previous Note Table `"D4"` has duration 1/8 or 0.125, and distance right now is 0.25.
+>
 > So our new distance = previous duration 0.125 + distance of 0.25.
+>
 > Our new distance for this note is 0.375, meaning:
 > Pitch `"E4"` is a 1/4th + 1/8th duration away from the start.
 
@@ -196,8 +203,6 @@ t = "[3]1/8" -- this is the upbeat which will last for 1/3 of the triplet.
 
 > Triplets `[3]` up to Nonuplets `[9]` are supported for all the Basic Rhythms.
 
-These next sections involve writing LUA tables. Please follow the examples' formatting carefully.
-
 
 
 ## Rests and Ties
@@ -207,8 +212,7 @@ The Basic Rhythms, even with all the Tuplets and Dotteds, still don't cover a lo
 ### Rests
 
 ```Lua
-data.notes =
-{
+data.notes = {
     { 0,    t = "1/8" }, 
     { "C4", t = "1/8" },
 }
@@ -228,8 +232,7 @@ What did we just do?
 It's a similar idea to Rests, but instead of putting the dummy note table BEFORE the note you want it to apply to, simply put the dummy note table AFTER!
 
 ```Lua
-data.notes =
-{
+data.notes = {
     { "C4", t = "1/4" }, 
     { 0,    t = "1/8" }, 
     { "D4", t = "1/8" }, 
@@ -246,6 +249,7 @@ What's going on here?
 > The previous Note Table's `"C4"` duration was `"1/4"`.
 > Our new distance for this note is: current distance + previous duration
 > = 0 + 0.25
+>
 > Meaning Pitch `0` is a 1/4th duration away from the start.
 > 
 > Pitch `"D4"` is at distance `0.375`.
@@ -260,8 +264,7 @@ What's going on here?
 Of course in *this* case you could just use a `"1/4*"` duration. But this helps you achieve super specific durations! Like...
 
 ```Lua
-data.notes =
-{
+data.notes = {
     { "C4", t = "1/4" }, 
     { 0,    t = "1/16"}, 
     { "D4", t = "1/8*"}, 
@@ -277,8 +280,7 @@ More often than not you'll encounter music where multiple notes play at the same
 For example:
 
 ```Lua
-data.notes =
-{
+data.notes = {
     { "E3", t = "1/8" },
     { "G#4",t = 0 },    { "B4", t = 0 },    { "E5", t = "1/8" }, 
     { "G#3",t = "1/8" },
@@ -297,8 +299,7 @@ So you finally finished making your song files! Now what? There's one last step 
 ```Lua
 local directory = {}
 
-directory["My Songs"] = 
-{
+directory["My Songs"] = {
     "template",
     "jazzlick",
 }
@@ -309,8 +310,7 @@ Assuming your song is located under the folder `scripts/songs/My Songs/`, simply
 ```Lua
 local directory = {} 
 
-directory["My Songs"] = 
-{
+directory["My Songs"] = {
     "template",
     "jazzlick",
     "thelick",	-- look mom! i did it!
@@ -343,8 +343,7 @@ What if your song files are located in a subfolder? First, identify the full pat
 ```Lua
 local directory = {} 
 
-directory["My Songs/Rock"] =
-{
+directory["My Songs/Rock"] = {
 
 }
 ```
@@ -376,13 +375,15 @@ I should also mention, if you made a typo or got the wrong folder/file name, the
 local songlist = {}
 for name, contents in pairs(directory) do
     for _, file in pairs(contents) do
+        -- error proofing just so folks get less headaches
+        file = string.gsub(file, ".lua", "") 
 
-        file = string.gsub(file, ".lua", "") -- error proofing just so folks get less headaches
-
-        path = name.."/"..file
-
+        local path
         if string.find(name, "/", -1) or string.find(name, "\\", -1) then   
-            path = name..file -- accomodate if user appended any kind of slash at end of folder path
+            -- accomodate if user appended a slash at end of folder path
+            path = name..file 
+        else
+            path = name.."/"..file
         end
 
         table.insert(songlist, path)
@@ -390,18 +391,21 @@ for name, contents in pairs(directory) do
 end
 
 
-for i,path in pairs(songlist) do
+for i, path in ipairs(songlist) do
     local address = "songs/"..path 
     local invalid = address.." is missing a valid"
     local songfile = require(address) 
 
-    if type(songfile.title) ~= "string") thn
-        print(invalid.." data.title value!") -- prevent valid songfiles with invalid values from flat out crashing us.
-    elseif type(songfile.notes) == "table" then
-        print(invalid.." data.notes table!") -- but keep compiling the rest of the songfiles.
+    -- nil is its own type, the type(var) fn will also check for that
+    if type(songfile.title) ~= "string" then
+        -- prevent valid songfiles with invalid values from flat out crashing us.
+        print(invalid.." data.title value!") 
+    elseif type(songfile.notes) ~= "table" then
+        -- but keep compiling the rest of the songfiles.
+        print(invalid.." data.notes table!") 
     else
-        songlist[i] = songfile  -- overwrite this index so we can return table songlist directly
+        -- overwrite this index so we can return table songlist directly
+        songlist[i] = songfile  
     end
 end
 ```
-
