@@ -107,16 +107,17 @@ PLACEMENT_FN = {
     W = MakeDirFn(mult, mult),      NW = MakeDirFn(-mult, nil),
 }
 
-local dir_list = {
-    NORTH = "N",        NORTHEAST = "NE",
-    EAST = "E",         SOUTHEAST = "SE",
-    SOUTH = "S",        SOUTHWEST = "SW",
-    WEST = "W",         NORTHWEST = "NW",
-}
+-- Extra keys in case you'd like
 
-for k, v in pairs(dir_list) do
-    PLACEMENT_FN[k] = PLACEMENT_FN[v]
-end
+PLACEMENT_FN.NORTH = PLACEMENT_FN.N
+PLACEMENT_FN.EAST = PLACEMENT_FN.E
+PLACEMENT_FN.SOUTH = PLACEMENT_FN.S
+PLACEMENT_FN.WEST = PLACEMENT_FN.W
+
+PLACEMENT_FN.NORTHEAST = PLACEMENT_FN.NE
+PLACEMENT_FN.SOUTHEAST = PLACEMENT_FN.SE
+PLACEMENT_FN.SOUTHWEST = PLACEMENT_FN.SW
+PLACEMENT_FN.NORTHWEST = PLACEMENT_FN.NW
 ```
 
 This table contains functions that set the direction in which your song is spawned. The default is North West (`PLACEMENT_FN.NW` or `PLACEMENT_FN.NORTHWEST`)
