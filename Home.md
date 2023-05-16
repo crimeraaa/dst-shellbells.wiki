@@ -50,12 +50,30 @@ The following are tables you can index ingame, provided the mod is enabled.
 MYSONGS - { template, jazzlick, ... }
 ```
 
-This table contains all your compiled song files. The keys are value stored in the `data.title` field.
+This table contains all your compiled song files. The keys are the values stored in each `data.title` field.
 
 ## `STARTPOS`
 
 ```Lua
-STARTPOS = { PLAYER = function(num) ... end, COORDS = function(x, y, z) ... end }
+STARTPOS = {}
+STARTPOS.PLAYER = function(num) 
+    local player = AllPlayers[num] or ThePlayer
+    local coords = {}
+    coords.x, coords.y, coords.z = player.Transform:GetWorldPosition()
+    return coords
+end
+
+-- Quickly create a table of coordinates with x y z as the keys!
+STARTPOS.COORDS = function(x, y, z) 
+    local coords = {}
+    y = y or 0
+    if x == nil or z == nil then 
+        return nil 
+    else
+        coords.x, coords.y, coords.z = x, y, z 
+        return coords
+    end
+end
 ```
 
 This table contains functions that return a table of `x, y, z` coordinates. To use these functions, *invoke* or *call* them directly.
@@ -66,10 +84,52 @@ You can call `STARTPOS.PLAYER()` as is, without an input, and it will default to
 
 ## `PLACEMENT_FN`
 
-```
-PLACEMENT_FN = { N, E, S, W, NE, SE, SW, NW, NORTH, EAST, SOUTH, WEST, NORTHEAST, SOUTHEAST, SOUTHWEST, NORTHWEST }
+```Lua
+-- Placement Fns
+local function MakeDirFn(x_mult, z_mult)
+    local ret_fn = function(pos, mult)
+        return Vector3(
+            pos.x + (mult * (x_mult or 0)), 
+            0,
+            pos.z + (mult * (z_mult or 0))
+        )
+    end
+    return ret_fn
+end
+
+local mult = 1
+local N = MakeDirFn(-mult, mult)
+local NE = MakeDirFn(nil, -mult)
+local E = MakeDirFn(-mult, -mult)
+local SE = MakeDirFn(mult, nil)
+local S = MakeDirFn(mult, -mult)
+local SW = MakeDirFn(nil, mult)
+local W = MakeDirFn(mult, mult)
+local NW = MakeDirFn(-mult, nil)
+
+PLACEMENT_FN = { 
+    N = N, 
+    E = E,  
+    S = S, 
+    W = W,
+ 
+    NE = NE, 
+    SE = SE, 
+    SW = SW, 
+    NW = NW,
+ 
+    NORTH = N, 
+    EAST = E, 
+    SOUTH = S, 
+    WEST = W,
+ 
+    NORTHEAST = NE, 
+    SOUTHEAST = SE, 
+    SOUTHWEST = SW, 
+    NORTHWEST = NW,
+}
 ```
 
-This table contains functions that set the direction in which your song is spawned. 
+This table contains functions that set the direction in which your song is spawned. The default is North West (`NW` or `NORTHWEST` keys)
 
 Unlike the `STARTPOS` functions, you should not invoke or call them directly. Rather, pass the function as a variable.
